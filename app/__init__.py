@@ -1,4 +1,6 @@
 from flask import Flask
+from flask_login import login_required
+
 from .config import *
 from .extensions import db, bcrypt, login_manager, migrate, jwt
 from dotenv import load_dotenv
@@ -16,6 +18,8 @@ def create_app():
     jwt.init_app(app)
     bcrypt.init_app(app)
 
+    login_manager.login_view = 'auth.login'
+
     from app.blueprints.auth import auth_bp
     from app.blueprints.quiz import quiz_bp
     from app.blueprints.cards import cards_bp
@@ -28,6 +32,7 @@ def create_app():
 
 
     @app.route('/')
+    @login_required
     def index():
         return 'Hello, World!'
 

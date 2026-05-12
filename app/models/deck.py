@@ -10,6 +10,11 @@ class Deck(db.Model):
     is_public = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     flashcards = db.relationship("FlashCard", back_populates="deck", cascade="all, delete-orphan")
+    quiz_sessions = db.relationship(
+        "QuizSession",
+        back_populates="deck",
+        cascade="all, delete-orphan"
+    )
 
 
     def __repr__(self):
